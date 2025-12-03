@@ -1,31 +1,39 @@
-
 import java.util.Scanner;
 
-public class createAccount {
+public class CreateAccount {
 
- public static void createAccount(Bank bank, Scanner sc) {
-    System.out.println("===== Create New Bank Account =====");
+    public static void run(Bank bank, Scanner sc) {
 
-    System.out.print("Enter Name: ");
-    String name = sc.nextLine();
+        System.out.println("===== Create New Bank Account =====");
 
-    System.out.print("Enter Phone: ");
-    String phone = sc.nextLine();
+        // User name
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
 
-    System.out.print("Enter Initial Deposit: ");
-    double amount = sc.nextDouble();
-    sc.nextLine();
+        // User phone
+        System.out.print("Enter Phone: ");
+        String phone = sc.nextLine();
 
-    System.out.print("Set 4-digit PIN: ");
-    String pin = sc.nextLine();
+        // Initial deposit
+        System.out.print("Enter Initial Deposit: ");
+        double amount = sc.nextDouble();
+        sc.nextLine(); // Clear buffer
 
-    int accNum = bank.genaccNumber();
-    Account newAcc = new Account(accNum, name, phone, pin, amount);
+        // PIN
+        System.out.print("Set 4-digit PIN: ");
+        String pin = sc.nextLine();
 
-    bank.saveAccount(newAcc);
+        // Generate unique account number
+        int accNum = bank.genaccNumber();
 
-    System.out.println("\n🎉 Account Created Successfully!");
-    System.out.println("Your Account Number: " + accNum);
-}
+        // Create account object
+        Account newAcc = new Account(accNum, name, phone, pin, amount);
 
+        // Save using serialization
+        bank.saveAccount(newAcc);
+
+        // Success message
+        System.out.println("\n🎉 Account Created Successfully!");
+        System.out.println("Your Account Number: " + accNum);
+    }
 }

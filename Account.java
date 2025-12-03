@@ -1,33 +1,47 @@
 import java.io.Serializable;
 
-public class Account implements Serializable{
+public class Account implements Serializable {
+
     private final int accNumber;
     private String phone;
     private String name;
     private String pin;
     private double balance;
 
-    public Account (int accNumber, String name , String phone, String pin , double balance) {
-        this.accNumber=accNumber;
-        this.name=name;
-        this.phone=phone;
-        this.pin=pin;
-        this.balance=balance;
+    public Account(int accNumber, String name, String phone, String pin, double balance) {
+        this.accNumber = accNumber;
+        this.name = name;
+        this.phone = phone;
+        this.pin = pin;
+        this.balance = balance;
     }
 
-    public int getaccNumber(){
+    // Getters
+    public int getAccNumber() {
         return accNumber;
     }
-    public String getname(){
+
+    public String getName() {
         return name;
     }
-    public String getphone(){
+
+    public String getPhone() {
         return phone;
     }
-    public String getpin(){
+
+    public String getPin() {
         return pin;
     }
-    public double getbalance(){
+
+    public double getBalance() {
         return balance;
+    }
+
+    public void setPin(String pin) {
+        this.pin = pin;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
     }
 }
